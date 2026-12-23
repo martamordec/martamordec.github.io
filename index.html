@@ -1,11 +1,391 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>My GitHub Page</title>
-  </head>
-  <body>
-    <h1>Hello!</h1>
-    <p>my website is currently under construction</p>
-  </body>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marta Mordec | UC Santa Cruz</title>
+
+    <style>
+        :root {
+            --ink: #242a30;
+            --muted: #616a73;
+            --navy: #304d68;
+            --line: #dfe3e7;
+            --paper: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 16px;
+            line-height: 1.75;
+        }
+
+        a {
+            color: var(--navy);
+            text-underline-offset: 3px;
+        }
+
+        a:hover {
+            color: #162f48;
+        }
+
+        .wrap {
+            max-width: 1056px;
+            margin: 0 auto;
+            padding: 0 42px;
+        }
+
+        /* Navigation bar */
+
+        header {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-inner {
+            min-height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        nav a {
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main page layout */
+
+        .layout {
+            display: grid;
+            grid-template-columns: 218px minmax(0, 1fr);
+            gap: 76px;
+            padding-top: 65px;
+            padding-bottom: 72px;
+            align-items: start;
+        }
+
+        /* Profile sidebar */
+
+        .portrait {
+            aspect-ratio: 4 / 5;
+            width: 100%;
+            background: #f2f4f5;
+            border: 1px solid #e1e5e9;
+            border-radius: 2px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        img.portrait {
+            object-fit: cover;
+        }
+
+        .portrait-inner {
+            width: 65%;
+            text-align: center;
+            font: 13px Arial, sans-serif;
+            color: #64727d;
+        }
+
+        .silhouette {
+            position: relative;
+            height: 90px;
+            width: 100px;
+            margin: 0 auto 12px;
+        }
+
+        .silhouette::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 29px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #cdd5da;
+        }
+
+        .silhouette::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 9px;
+            width: 82px;
+            height: 42px;
+            background: #cdd5da;
+            border-radius: 44px 44px 5px 5px;
+        }
+
+        .profile-name {
+            font-size: 21px;
+            font-weight: bold;
+            margin: 21px 0 5px;
+        }
+
+        .affiliation {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .contact {
+            margin-top: 23px;
+            padding: 19px 0 0;
+            border-top: 1px solid var(--line);
+            list-style: none;
+            display: grid;
+            gap: 8px;
+            font: 14px/1.6 Arial, sans-serif;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-label {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .contact a {
+            text-decoration: none;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main content */
+
+        main {
+            max-width: 648px;
+            min-width: 0;
+        }
+
+        h1 {
+            font-size: 35px;
+            font-weight: normal;
+            line-height: 1.2;
+            margin: 0 0 18px;
+        }
+
+        h2 {
+            font-size: 25px;
+            font-weight: normal;
+            margin: 0 0 14px;
+        }
+
+        main p {
+            margin: 0 0 12px;
+        }
+
+        main section + section {
+            margin-top: 33px;
+            padding-top: 28px;
+            border-top: 1px solid var(--line);
+        }
+
+        .interests {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .interests li {
+            margin: 4px 0;
+        }
+
+        .cv-link {
+            font-weight: bold;
+        }
+
+        .note {
+            color: var(--muted);
+            font: 14px Arial, sans-serif;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font: 13px Arial, sans-serif;
+        }
+
+        .footer-inner {
+            padding-top: 22px;
+            padding-bottom: 22px;
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 760px) {
+            .wrap {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .layout {
+                grid-template-columns: 180px minmax(0, 1fr);
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .header-inner {
+                flex-wrap: wrap;
+                padding-top: 18px;
+                padding-bottom: 18px;
+            }
+
+            .layout {
+                display: block;
+                padding-top: 32px;
+                padding-bottom: 44px;
+            }
+
+            .portrait {
+                max-width: 150px;
+            }
+
+            main {
+                margin-top: 35px;
+                padding-top: 28px;
+                border-top: 1px solid var(--line);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap header-inner">
+
+            <a class="brand" href="#about">Marta Mordec</a>
+
+        </div>
+    </header>
+
+    <div class="wrap layout">
+
+        <!-- Profile sidebar -->
+
+        <aside id="contact">
+
+            <img class="portrait" src="peacesign.jpeg" alt="Marta Mordec">
+
+            <p class="profile-name">Marta Mordec</p>
+
+            <p class="affiliation">
+                Electrical Engineering Undergraduate<br>
+                UC Santa Cruz
+            </p>
+
+            <ul class="contact">
+
+                <li>
+                    <span class="contact-label">Email</span>
+                    <a href="mailto:mmordec@ucsc.edu">
+                        mmordec@ucsc.edu
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://github.com/martamordec">
+                        GitHub
+                    </a>
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <!-- Main content -->
+
+        <main>
+
+            <section id="about">
+
+                <h1>About</h1>
+
+                <p>
+                    I am an undergraduate studying electrical 
+                    engineering at the University of California, Santa Cruz. 
+                    My interests include sensing systems, low-power electronics, 
+                    and wearable technologies. Outside of school, I enjoy 
+                    spending time outdoors and with friends and family, and I 
+                    am particularly interested in engineering applications 
+                    that support human health and environmental sustainability.
+                </p>
+
+                <p>
+                    I am currently working on my senior thesis, which explores 
+                    energy management and sensor scheduling strategies for 
+                    underwater sensing systems powered by benthic microbial 
+                    fuel cells.
+                </p>
+
+            </section>
+
+            <section id="research">
+
+                <h2>Research Interests</h2>
+
+                <ul class="interests">
+                    <li>Sensing and embedded systems</li>
+                    <li>Low-power electronics</li>
+                </ul>
+
+            </section>
+
+            <section id="cv">
+
+                <h2>Resume</h2>
+
+                <p>
+        <a class="cv-link" href="resume.pdf" target="_blank" rel="noopener">
+            View Resume (PDF)
+        </a>
+    </p>
+
+</section>
+
+        </main>
+
+    </div>
+
+    <footer>
+        <div class="wrap footer-inner">
+            © 2026 Marta Mordec
+        </div>
+    </footer>
+
+</body>
 </html>
